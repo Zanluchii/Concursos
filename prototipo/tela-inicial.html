@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo – Tela inicial</title>
+<style>
+  :root{
+    --bg:#f4f2ff; --card:#ffffff; --text:#1d1b33; --muted:#6b6886; --line:#e7e4f7;
+    --brand1:#7c3aed; --brand2:#ec4899; --green:#10b981; --blue:#3b82f6; --orange:#f97316;
+    --soft-green:#d1fae5; --soft-blue:#dbeafe; --soft-orange:#ffedd5; --shadow:0 6px 20px rgba(76,52,160,.10);
+  }
+  .dark{
+    --bg:#0f0e1f; --card:#1b1a33; --text:#f3f1ff; --muted:#a19ec0; --line:#2b2950;
+    --soft-green:#0f3b30; --soft-blue:#14284d; --soft-orange:#40230f; --shadow:0 6px 20px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9e6f5;
+       display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:32px 16px}
+  .label{font-weight:700;color:#4b4870;text-align:center;margin-bottom:10px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+  .phone{width:375px;height:780px;border-radius:40px;background:var(--bg);color:var(--text);
+         box-shadow:0 20px 60px rgba(40,20,90,.25);border:10px solid #111;position:relative;overflow:hidden;
+         display:flex;flex-direction:column}
+  .scroll{flex:1;overflow:auto;padding:22px 18px 18px}
+  /* topo */
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .hello{font-size:22px;font-weight:800}
+  .chips{display:flex;gap:8px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:700;font-size:14px;display:flex;gap:4px;align-items:center;box-shadow:var(--shadow)}
+  .lvl{display:flex;align-items:center;gap:10px;margin:10px 0 20px;font-size:13px;color:var(--muted);font-weight:600}
+  .bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--brand1),var(--brand2));border-radius:99px}
+  /* pergunta principal */
+  .ask{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;border-radius:26px;padding:20px 18px 18px;box-shadow:0 12px 30px rgba(124,58,237,.35)}
+  .ask h2{font-size:24px;line-height:1.15;margin-bottom:4px}
+  .ask p{opacity:.9;font-size:14px;margin-bottom:16px}
+  .opts{display:grid;gap:10px}
+  .opt{all:unset;cursor:pointer;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;
+       padding:14px;display:flex;align-items:center;gap:12px;transition:transform .15s, background .15s}
+  .opt:active{transform:scale(.97)}
+  .opt:hover,.opt.sel{background:rgba(255,255,255,.28)}
+  .opt .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+  .opt b{font-size:18px;display:block}
+  .opt span{font-size:13px;opacity:.9}
+  /* missão */
+  .sec{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 4px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+  .mission{display:flex;gap:14px;align-items:center}
+  .mission .ic{width:48px;height:48px;border-radius:16px;background:var(--soft-orange);display:grid;place-items:center;font-size:24px;flex:none}
+  .mission h3{font-size:16px;margin-bottom:2px}
+  .mission p{font-size:13px;color:var(--muted)}
+  .mbar{height:8px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+  .mbar>i{display:block;height:100%;width:40%;background:var(--orange);border-radius:99px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{display:flex;flex-direction:column;gap:6px}
+  .mini small{font-size:12px;color:var(--muted);font-weight:700}
+  .mini strong{font-size:17px}
+  .dots{display:flex;gap:5px;margin-top:4px}
+  .dots i{width:16px;height:16px;border-radius:6px;background:var(--line)}
+  .dots i.on{background:var(--green)}
+  .dots i.rest{background:transparent;border:2px dashed var(--line)}
+  .cont{display:flex;align-items:center;gap:10px}
+  .cont .ic{font-size:22px}
+  .cont .t{flex:1}
+  .cont small{color:var(--muted);font-size:12px}
+  .cont .go{background:var(--soft-blue);color:var(--blue);font-weight:800;border-radius:12px;padding:8px 12px;font-size:14px}
+  /* barra inferior */
+  nav{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 18px}
+  nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);text-decoration:none;min-width:58px}
+  nav a .e{font-size:22px;filter:grayscale(.6);opacity:.75}
+  nav a.on{color:var(--brand1)} .dark nav a.on{color:#c4b5fd}
+  nav a.on .e{filter:none;opacity:1}
+  /* folha da sessão */
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;padding:14px 20px 26px;
+         box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .3s ease}
+  .phone.open .sheet{transform:none}
+  .phone.open .shade{opacity:1;pointer-events:auto}
+  .shade{position:absolute;inset:0;background:rgba(10,8,30,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+  .sheet h3{font-size:20px;margin-bottom:4px}
+  .sheet>p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .step{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .step:last-of-type{border:0}
+  .step .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+  .step .t{flex:1;font-size:15px;font-weight:600}
+  .step .t small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .step .m{font-size:13px;color:var(--muted);font-weight:700}
+  .start{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:16px;border-radius:18px;font-weight:800;font-size:17px;color:#fff;
+         background:linear-gradient(135deg,var(--brand1),var(--brand2));box-shadow:0 10px 24px rgba(124,58,237,.35);width:100%;box-sizing:border-box}
+  .swap{all:unset;cursor:pointer;display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted);font-weight:700;width:100%}
+</style>
+</head>
+<body>
+
+<template id="tpl">
+  <div class="scroll">
+    <div class="top">
+      <div class="hello">Oi, João 👋</div>
+      <div class="chips">
+        <div class="chip" title="Sequência de dias">🔥 6</div>
+        <div class="chip" title="Pontos">⭐ 1.240</div>
+      </div>
+    </div>
+    <div class="lvl">Nível 4 · Aprendiz <div class="bar"><i></i></div> 62%</div>
+
+    <section class="ask">
+      <h2>Quanto tempo você tem agora?</h2>
+      <p>Eu monto a sessão certinha pra esse tempo.</p>
+      <div class="opts">
+        <button class="opt" data-t="5"><div class="ic">⚡</div><div><b>5 min</b><span>Flashcards e revisão dos erros</span></div></button>
+        <button class="opt" data-t="15"><div class="ic">📘</div><div><b>15 min</b><span>Uma lição curta + perguntas</span></div></button>
+        <button class="opt" data-t="30"><div class="ic">🎯</div><div><b>30 min ou mais</b><span>Lição, teste ou simulado</span></div></button>
+      </div>
+    </section>
+
+    <div class="sec">Missão do dia</div>
+    <div class="card mission">
+      <div class="ic">🏅</div>
+      <div style="flex:1">
+        <h3>Acerte 5 questões de crase</h3>
+        <p>2 de 5 · vale +50 pontos</p>
+        <div class="mbar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="sec">Sua semana</div>
+    <div class="row">
+      <div class="card mini">
+        <small>META: 4 DIAS</small><strong>3 de 4 ✅</strong>
+        <div class="dots"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="rest"></i><i class="rest"></i></div>
+      </div>
+      <div class="card mini">
+        <small>PARA REVISAR HOJE</small><strong>12 itens 🔁</strong>
+        <small style="font-weight:500">8 cards · 4 erros</small>
+      </div>
+    </div>
+
+    <div class="sec">Continuar</div>
+    <div class="card cont">
+      <div class="ic">📝</div>
+      <div class="t"><b>Português · Crase</b><br><small>Lição 2 de 3 · parou na pergunta 4</small></div>
+      <div class="go">Voltar</div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="on" href="#"><span class="e">🏠</span>Início</a>
+    <a href="#"><span class="e">🗺️</span>Mapa</a>
+    <a href="#"><span class="e">🔁</span>Revisar</a>
+    <a href="#"><span class="e">📈</span>Progresso</a>
+    <a href="#"><span class="e">☰</span>Mais</a>
+  </nav>
+
+  <div class="shade"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Sua sessão de 15 min</h3>
+    <p>Montada com o que você mais precisa hoje.</p>
+    <div class="step"><div class="n" style="background:var(--soft-blue)">📘</div><div class="t">Lição: Crase antes de horas<small>Português · com esquema e macete</small></div><div class="m">7 min</div></div>
+    <div class="step"><div class="n" style="background:var(--soft-orange)">❓</div><div class="t">6 perguntas sobre a lição<small>com explicação de cada alternativa</small></div><div class="m">5 min</div></div>
+    <div class="step"><div class="n" style="background:var(--soft-green)">🔁</div><div class="t">3 erros para revisar<small>voltaram hoje (revisão de 7 dias)</small></div><div class="m">3 min</div></div>
+    <button class="start">Começar ▶</button>
+    <button class="swap">Trocar a matéria</button>
+  </div>
+</template>
+
+<div><div class="label">Modo claro</div><div class="phone" id="p1"></div></div>
+<div><div class="label">Modo claro · rolando para baixo</div><div class="phone" id="p3"></div></div>
+<div><div class="label">Modo escuro · depois de tocar em "15 min"</div><div class="phone dark open" id="p2"></div></div>
+
+<script>
+  const tpl=document.getElementById('tpl');
+  document.querySelectorAll('.phone').forEach(p=>{
+    p.appendChild(tpl.content.cloneNode(true));
+    p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{p.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p.classList.add('open');});
+    p.querySelector('.shade').onclick=()=>p.classList.remove('open');
+  });
+  document.querySelector('#p2 .opt[data-t="15"]').classList.add('sel');
+  const sc=document.querySelector('#p3 .scroll');sc.scrollTop=sc.scrollHeight;
+</script>
+</body>
+</html>
